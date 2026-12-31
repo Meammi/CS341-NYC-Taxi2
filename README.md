@@ -1,5 +1,9 @@
 # NYC Taxi | Submission 2
-
+## Table of Content
+| ข้อ | Content |
+|--:|---|
+| 1 | Which taxi type was the most used in the first half of 2024?|
+| 2 | ข้อมูลและ Pipeline + Rules|
 ### Which taxi type was the most used in the first half of 2024?
 วัดจากจำนวนเที่ยว FHVHV มาอันดับหนึ่งด้วย **120,864,668 เที่ยว (80.76%)** จากทั้งหมด 149,655,451 เที่ยว
 
@@ -10,7 +14,7 @@
 | 3 | FHV (For-Hire Vehicles) | 8,119,228 | 5.43% |
 | 4 | Green Taxi | 339,801 | 0.23% |
 
-## ข้อมูลและ Pipeline + Rules
+### ข้อมูลและ Pipeline + Rules
 
 ใช้ [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) เดือนมกราคม–มิถุนายน 2024 แยก 4 ประเภทรถรวม 24 ไฟล์ Parquet
 
@@ -24,12 +28,12 @@
 2. **เตรียมข้อมูล** ทำ Validation + Transform ตาม Rules ที่ได้กำหนดไว้ก่อนนำมา Integrate แล้ว Verify
 3. **รวมและตรวจผล** Athena รวมข้อมูลลง Trusted ตรวจยอดและเวลา แล้ว Lambda ตรวจไฟล์จริงก่อนเขียน `_SUCCESS.json` ประจำเดือน
 
-### Rules
+#### Rules
 - Rules ส่วนใหญ่จะเป็น Base on จาก Submission 1 มาแบ่งประเภทให้ชัดเจนมากขึ้น
 - Validation Rules จะเช็คความถูกต้องของข้อมูลที่มาจาก Raw
 - Transformation Rules จะเป็นกฏที่บอกว่าเราแปลงข้อมูลของเราเป็นหน้าตายังไง
 - Verificaiton Rules จะเช็คความถูกต้องของข้อมูลที่ผ่าน Pipeline มาแล้วใน Trusted Zone
-#### 1. Validation Rules
+##### 1. Validation Rules
 
 | ข้อ | กฎ | ตัวอย่าง | ที่มา |
 |---|---|---|---|
@@ -42,7 +46,7 @@
 | 7 | เช็คว่าเวลาจบ ≥ เวลาเริ่ม | 10:00 → 09:59 ผิดกฎ `negative_duration` แต่ 10:00 → 10:00 ผ่าน | Assignment 1 |
 
 
-#### 2. Transformation Rules
+##### 2. Transformation Rules
 
 | ข้อ | กฎ | ตัวอย่าง | ที่มา |
 |---|---|---|---|
@@ -54,7 +58,7 @@
 | 6 | อ่านครั้งละไม่เกิน 65,536 แถว เขียน Parquet แยกเดือนและประเภทรถ | `transformed/2024-07/green/data/trips.parquet` | Assignment 2 |
 | 7 | รวม 4 ประเภทด้วย `UNION ALL` แล้วใช้ `UNLOAD` เขียน Parquet ลง Trusted | ข้อมูลเหมือนกัน 2 แถว ยังนับ 2 เที่ยว | ต่อยอดจาก Assignment 1 |
 
-#### 3. Verification Rules
+##### 3. Verification Rules
 
 | ข้อ | กฎ | ตัวอย่าง | ที่มา |
 |---|---|---|---|
