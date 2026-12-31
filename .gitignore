@@ -1,1 +1,11 @@
-docs-local
+*-local/
+AGENTS.md
+/AGENT/
+.venv/
+__pycache__/
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+/infra/package.zip
+crash*.log
